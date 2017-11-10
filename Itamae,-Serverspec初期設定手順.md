@@ -33,6 +33,12 @@ $ sudo git clone https://github.com/sstephenson/rbenv.git rbenv
 $ sudo mkdir rbenv/shims rbenv/versions 
 ```
 
+- rbenv-default-gems インストール (clone)
+```
+$ cd /usr/local
+$ sudo git clone https://github.com/sstephenson/rbenv-default-gems.git rbenv/plugins/rbenv-default-gems
+```
+
 - default-gems の設定
 	- デフォルトでインストールしておきたいgemを指定する
 ```
@@ -40,7 +46,6 @@ $ sudo vi /usr/local/rbenv/default-gems
 ---
 +bundler
 +rbenv-rehash
-+
 ---
 ```
 
