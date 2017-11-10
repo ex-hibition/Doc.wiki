@@ -1,42 +1,33 @@
-## 導入手順
+# 概要
+- Itamae,Serverspec 導入サーバの初期設定手順をまとめる
+- 対象はCentOS6.7とする
 
-- Itamae 導入サーバの設定手順をまとめる
- - 対象はCentOS6.7
-
-### 初期設定
-
+# 初期設定
 - yum epel リポジトリ追加
-
 ```
 $ sudo yum -y install epel-release
 ```
 
 - yum remi リポジトリ追加
-
 ```
 $ sudo yum -y install http://rpms.famillecollet.com/enterprise/remi-release-6.rpm
 $ sudo yum -y install yum-utils
 $ sudo yum-config-manager --enable remi-php70
 ```
 
-### git インストール
-
+# git インストール
 - gitインストール
-
 ```
 $ sudo yum -y install git
 ```
 
-### ruby インストール
-
+# ruby インストール
 - 依存パッケージインストール
-
 ```
 $ sudo yum -y install openssl-devel readline-devel zlib-devel libcurl-devel gcc
 ```
 
 - rbenv インストール (clone)
-
 ```
 $ cd /usr/local
 $ sudo git clone https://github.com/sstephenson/rbenv.git rbenv
@@ -44,14 +35,12 @@ $ sudo mkdir rbenv/shims rbenv/versions
 ```
 
 - ruby-build インストール (clone)
-
 ```
 $ cd /usr/local
 $ sudo git clone https://github.com/sstephenson/ruby-build.git rbenv/plugins/ruby-build
 ```
 
 - 環境変数設定
-
 ```
 $ sudo vi /etc/profile.d/rbenv.sh
 ---
@@ -62,67 +51,54 @@ eval "$(rbenv init -)"
 ```
 
 - 設定反映 (ここからはなぜか sudo だとうまくいかなかったので su -)
-
 ```
 $ sudo su -
 # source /etc/profile.d/rbenv.sh
 ```
 
 - ruby のバージョン調べる
-
 ```
 # rbenv install --list
 ```
 
 - (ここでは最新安定版の) ruby2.4.0 をインストール
-
 ```
 # rbenv install -v 2.4.0
 ```
-
- - curlエラー (curl: (35) SSL connect error) が発生する場合
-
+- curlエラー (curl: (35) SSL connect error) が発生する場合
+	- nss (Network Security Services) package をアップデートする
+	- "参考URL":https://unix.stackexchange.com/questions/280548/curl-doesnt-connect-to-https-while-wget-does-nss-error-12286
 ```
-- nss (Network Security Services) package をアップデートする
-
 # yum -y update nss
 ```
 
- - "参考URL":https://unix.stackexchange.com/questions/280548/curl-doesnt-connect-to-https-while-wget-does-nss-error-12286
-
 - 設定を再読込
-
 ```
 # rbenv rehash
 ```
 
 - インストール済み ruby バージョン一覧を確認
-
 ```
 # rbenv versions
 ```
 
 - 新規にインストールした ruby を設定
-
 ```
 # rbenv global 2.4.0
 # rbenv local 2.4.0
 ```
 
 - rubyバージョン確認
-
 ```
 # ruby -v
 ```
 
-- bundler インストール
-
+## bundler インストール
 ```
 # gem install bundler
 ```
 
 - sudo で 環境変数を引き継ぐ設定
-
 ```
 # visudo
 ---
@@ -139,10 +115,8 @@ $ sudo su -
 ---
 ```
 
-### Itamae インストール
-
+# Itamae インストール
 - Gemfile 作成
-
 ```
 # cd /usr/local
 # mkdir itamae
@@ -151,7 +125,6 @@ $ sudo su -
 ```
 
 - Gemfile に itamae を追記
-
 ```
 # vi Gemfile
 ---
@@ -160,33 +133,27 @@ $ sudo su -
 ```
 
 - itamae インストール
-
 ```
 # bundle install --path vendor/bundle	
 ```
 
 - itamae インストール確認
-
 ```
 # bundle list
 ```
 
 - itamae バージョン確認
-
 ```
 # bundle exec itamae version
 ```
 
-### Itamae プラグインインストール
-
+## Itamae プラグインインストール
 - itamaeプラグイン検索
-
 ```
 # gem search itamae-plugin-resource-
 ```
 
 - Gemfile に追記
-
 ```
 # vi Gemfile
 ---
@@ -195,15 +162,12 @@ $ sudo su -
 ```
 
 - インストール
-
 ```
 # bundle install --path vendor/bundle
 ```
 
-### Serverspec インストール
-
+# Serverspec インストール
 - Gemfile に追記
-
 ```
 # vi Gemfile
 ---
@@ -213,13 +177,11 @@ $ sudo su -
 ```
 
 - serverspec インストール
-
 ```
 # bundle install --path vendor/bundle    
 ```
 
 - 初期設定
-
 ```
 # bundle exec serverspec-init
 ```
