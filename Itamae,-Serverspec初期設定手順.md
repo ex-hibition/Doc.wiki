@@ -12,7 +12,6 @@ $ sudo yum -y install epel-release
 ```
 $ sudo yum -y install http://rpms.famillecollet.com/enterprise/remi-release-6.rpm
 $ sudo yum -y install yum-utils
-$ sudo yum-config-manager --enable remi-php70
 ```
 
 # git インストール
@@ -32,6 +31,17 @@ $ sudo yum -y install openssl-devel readline-devel zlib-devel libcurl-devel gcc
 $ cd /usr/local
 $ sudo git clone https://github.com/sstephenson/rbenv.git rbenv
 $ sudo mkdir rbenv/shims rbenv/versions 
+```
+
+- default-gems の設定
+	- デフォルトでインストールしておきたいgemを指定する
+```
+$ sudo vi /usr/local/rbenv/default-gems
+---
++bundler
++rbenv-rehash
++
+---
 ```
 
 - ruby-build インストール (clone)
@@ -73,6 +83,7 @@ $ sudo su -
 ```
 
 - 設定を再読込
+	- `default-gems` で `rbenv-rehash` を指定した場合は不要
 ```
 # rbenv rehash
 ```
@@ -94,6 +105,7 @@ $ sudo su -
 ```
 
 ## bundler インストール
+- `default-gems` で `bundler` を指定した場合は不要
 ```
 # gem install bundler
 ```
