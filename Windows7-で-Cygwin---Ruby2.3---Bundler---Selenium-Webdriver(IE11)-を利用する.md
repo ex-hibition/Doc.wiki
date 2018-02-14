@@ -78,6 +78,7 @@ Unable to get browser (Selenium::WebDriver::Error::NoSuchWindowError)
 
 - 回避のためレジストリを修正する
   - レジストリエディタを起動して以下キーを追加
+  - https://github.com/seleniumhq/selenium-google-code-issue-archive/issues/6511
 ```
 スタートメニュー > regedit.exe 
 
