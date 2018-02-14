@@ -60,6 +60,11 @@ bundler -v
 bundle install --path vendor/bundle
 ```
 
+- proxy環境下では以下環境変数を追加設定
+```
+echo "export no_proxy="127.0.0.1" >> ~/.bashrc
+```
+
 ## レジストリ設定
 - Selenium WebdriverでIE11を操作すると以下エラーとなる
 ```
