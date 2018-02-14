@@ -50,6 +50,11 @@ bundler -v
   - Download version 3.8.0 for (recommended) 32 bit Windows IE
   - http://www.seleniumhq.org/download/
 
+- PATH(例)
+```
+export PATH="$PATH:~/IEDriverServer_Win32_3.8.0"
+```
+
 - Gemfile
 ```
 + gem "selenium-webdriver" , "3.8.0"
