@@ -54,18 +54,11 @@ $ pwd
 ```
 
 - データベース作成
-    - /opt/oracle/oradata をホストに事前作成しておく
     - メモリサイズを1g指定
+    - sysユーザのパスワードを指定
 
 ```bash
-sudo docker run --shm-size="1g" --name orcl -p 1521:1521 -p 5500:5500 -v /mnt/oradata:/opt/oracle/oradata -e ORACLE_SID=orcl -e ORACLE_PDB=pdb1 oracle/database:11.2.0.2-xe
-```
-
-- sys のパスワードを確認する
-
-```bash
-sysdbaのパスワードを確認する
-ORACLE PASSWORD FOR SYS AND SYSTEM: 85cf6f29b23c9244
+docker run --shm-size="1g" --name orcl -p 1521:1521 -e ORACLE_PWD=oracle -e ORACLE_SID=orcl oracle/database:11.2.0.2-xe
 ```
 
 - コンテナに入ってsqlplusにログインしてみる(1)
