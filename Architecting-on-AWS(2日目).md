@@ -1,4 +1,4 @@
-# 20180711_Architechting on AWS(2日目)
+# 20180711_Architecting on AWS(2日目)
 
 ## 研修概要
 - 日時
