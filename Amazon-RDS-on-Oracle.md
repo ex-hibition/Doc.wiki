@@ -34,6 +34,9 @@ export PATH=$PATH:$DYLD_LIBRARY_PATH
 
 # -- .bash_profile再読み込み
 $ source ~/.bash_profile
+
+# -- PyCharmなどアプリケーションからOracleClientを利用する場合は以下のシンボリックリンクを作成する
+ln -s /Users/ex-hibition/Development/oracle/instantclient_12_2/libclntsh.dylib /usr/local/lib/libclntsh.dylib
 ```
 
 ## RDS接続確認
