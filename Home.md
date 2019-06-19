@@ -1,1 +1,3 @@
-Welcome to the Doc wiki!
+- [[Architecting-on-AWS-1日目|Architecting-on-AWS-1日目]]
+- [[Architecting-on-AWS-2日目|Architecting-on-AWS-2日目]]
+- [[Architecting-on-AWS-3日目|Architecting-on-AWS-3日目]]
