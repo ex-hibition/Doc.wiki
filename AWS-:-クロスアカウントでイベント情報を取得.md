@@ -54,3 +54,52 @@ aws events put-targets --rule trigger-esc-task-test \
 ]'
 ```
 
+## defaultイベントバスに対して送信側アカウントからのアクセスを許可する
+- マネコンから設定するとテンプレートがあるので楽
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Sid": "allow_account_to_put_events",
+    "Effect": "Allow",
+    "Principal": {
+      "AWS": "arn:aws:iam::xxxxxxxxxxxx:root"
+    },
+    "Action": "events:PutEvents",
+    "Resource": "arn:aws:events:ap-northeast-1:xxxxxxxxxxxx:event-bus/default"
+  }]
+}
+```
+
+# 送信側
+## S3バケットを作成
+- EventBridge通知をOnにする
+
+## EventBridgeでRuleを作成
+- マネコンから作成
+
+### イベントパターン
+```json
+{
+  "source": ["aws.s3"],
+  "detail-type": ["Object Created", "Object Deleted"],
+  "detail": {
+    "bucket": {
+      "name": ["test-eventbridge-cross-account"]
+    }
+  }
+}
+```
+
+### ターゲット
+- `別のアカウントまたはリージョンのイベントバス` を選択し、受信側のdefault event busのARNを指定する
+
+# 確認
+- 送信側のS3に適当なファイルをputする
+- 受信側のRuleがトリガーされECS taskが実行、環境変数で送信側のbucket name, s3 keyが確認できる
+
+```
+BUCKET_NAME=test-eventbridge-cross-account
+KEY_NAME=test-event-trigger-cross-account.txt
+```
