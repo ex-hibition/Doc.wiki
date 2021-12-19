@@ -3,6 +3,9 @@
 - 送信側S3バケットの `["ObjectCreated", "ObjectDeleted"]` をトリガーに、イベントバス経由でイベント受信側のECS taskにbucketname, s3keyを連携する
 - 連携方法は環境変数とする
 
+# 参考
+- https://www.linkedin.com/pulse/passing-event-data-aws-ecs-task-roshan-shetty
+
 # 受信側
 ## 環境変数を出力するだけのDockerimageをECSにpushしておく
 
