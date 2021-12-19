@@ -1,6 +1,6 @@
 # Description
 - AWSアカウントを跨いでイベント情報を取得する方法を説明する
-- 送信側S3バケットの["ObjectCreated", "ObjectDeleted"]をトリガーに、イベントバス経由でイベント受信側のECS　taskにbucketname,　s3keyを連携する
+- 送信側S3バケットの `["ObjectCreated", "ObjectDeleted"]` をトリガーに、イベントバス経由でイベント受信側のECS taskにbucketname, s3keyを連携する
 - 連携方法は環境変数とする
 
 # 受信側
@@ -64,7 +64,7 @@ aws events put-targets --rule trigger-esc-task-test \
     "Sid": "allow_account_to_put_events",
     "Effect": "Allow",
     "Principal": {
-      "AWS": "arn:aws:iam::xxxxxxxxxxxx:root"
+      "AWS": "arn:aws:iam::yyyyyyyyyyyy:root"
     },
     "Action": "events:PutEvents",
     "Resource": "arn:aws:events:ap-northeast-1:xxxxxxxxxxxx:event-bus/default"
