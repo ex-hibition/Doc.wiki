@@ -7,7 +7,7 @@
 - https://www.linkedin.com/pulse/passing-event-data-aws-ecs-task-roshan-shetty
 
 # 受信側
-## 環境変数を出力するだけのDockerimageをECSにpushしておく
+## 環境変数を出力するだけのDockerimageをECRにpushしておく
 
 ```dockerfile
 FROM busybox
